@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bac D Quest — Révision Interactive Terminale D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🎓 Bac D <span>Quest</span></div>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-tab="quiz">⚡ Quiz & Corrigés</button>
+            <button class="nav-btn" data-tab="svt-cours">🧬 Fiches SVT</button>
+            <button class="nav-btn" data-tab="flashcards">🧠 Citations Philo</button>
+            <button class="nav-btn" data-tab="resume">✍️ Atelier Résumé</button>
+            <button class="nav-btn" data-tab="docs">📚 Mes 7 PDF</button>
+            <button class="nav-btn" data-tab="erreurs">
+                🎯 À revoir <span id="error-count" class="badge">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- SECTION 1 : QUIZ & CORRIGÉS DÉTAILLÉS -->
+        <section id="tab-quiz" class="tab-content active">
+            <div class="filters">
+                <button class="filter-btn active" data-matiere="Toutes">Toutes</button>
+                <button class="filter-btn" data-matiere="Maths">Maths</button>
+                <button class="filter-btn" data-matiere="SVT">SVT</button>
+                <button class="filter-btn" data-matiere="Physique-Chimie">Physique-Chimie</button>
+                <button class="filter-btn" data-matiere="Histoire-Géo">Histoire-Géo</button>
+            </div>
+
+            <div class="stats-bar">
+                <span>Score : <strong id="score-display">0</strong></span>
+                <span>Question : <strong id="question-counter">1 / 1</strong></span>
+            </div>
+
+            <div class="card quiz-card">
+                <div class="card-top-meta">
+                    <span class="tag" id="q-matiere">Matière</span>
+                    <span class="source-tag" id="q-source">Source PDF</span>
+                </div>
+                <h2 id="q-question">Chargement...</h2>
+                <div class="options-grid" id="q-options"></div>
+
+                <div id="correction-box" class="correction-box hidden">
+                    <div class="correction-header" id="correction-title"></div>
+                    <p id="correction-text"></p>
+                    <div class="tip-box" id="correction-tip"></div>
+                </div>
+
+                <div class="card-footer">
+                    <button id="next-btn" class="primary-btn hidden">Question suivante ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : FICHES ACTIVES SVT (JE DOIS SAVOIR / JE DOIS RETENIR) -->
+        <section id="tab-svt-cours" class="tab-content">
+            <div class="card">
+                <div class="card-top-meta">
+                    <span class="tag" id="svt-theme">Thème SVT</span>
+                    <span class="source-tag">L'Essentiel en SVT Tle D (Gagnoa)</span>
+                </div>
+                <h3 class="svt-label">🎯 Je dois savoir...</h3>
+                <h2 id="svt-savoir">Question de cours...</h2>
+
+                <div id="svt-retenir-box" class="correction-box info hidden">
+                    <div class="correction-header">✅ Je dois retenir que :</div>
+                    <div id="svt-retenir"></div>
+                </div>
+
+                <div class="card-footer space-between">
+                    <button id="svt-reveal-btn" class="secondary-btn">👁️ Vérifier ma réponse</button>
+                    <button id="svt-next-btn" class="primary-btn">Notion suivante ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 : FLASHCARDS CITATIONS PHILO -->
+        <section id="tab-flashcards" class="tab-content">
+            <div class="card flashcard-wrapper">
+                <div class="card-top-meta">
+                    <span class="tag" id="fc-theme">Thème</span>
+                    <span class="source-tag">Citations Philosophiques Bac</span>
+                </div>
+                <div class="flashcard">
+                    <p class="quote-text" id="fc-citation">"..."</p>
+                    <p class="author-text hidden" id="fc-auteur">— Auteur</p>
+                    <p class="context-text hidden" id="fc-explication">Usage dissertation</p>
+                </div>
+                <div class="flashcard-controls">
+                    <button id="reveal-btn" class="secondary-btn">👁️ Révéler l'auteur & l'usage</button>
+                    <div class="rating-btns hidden" id="fc-rating">
+                        <button id="fc-hard" class="danger-btn">❌ À revoir</button>
+                        <button id="fc-easy" class="success-btn">✅ Maîtrisée</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 : ATELIER RÉSUMÉ DE TEXTE (FRANÇAIS) -->
+        <section id="tab-resume" class="tab-content">
+            <div class="card">
+                <div class="card-top-meta">
+                    <span class="tag">Français — Contraction de texte</span>
+                    <span class="source-tag">Prépa Bac & Méthodologie</span>
+                </div>
+
+                <div class="select-group">
+                    <label for="resume-select">Choisis ton texte :</label>
+                    <select id="resume-select"></select>
+                </div>
+
+                <h2 id="resume-titre">Sujet</h2>
+                <p class="consigne" id="resume-consigne"></p>
+
+                <div class="word-meter">
+                    <span>Nombre de mots : <strong id="word-count">0</strong></span>
+                    <span id="word-status" class="status-neutral">Objectif</span>
+                </div>
+
+                <textarea id="resume-input" rows="9" placeholder="Rédige ton résumé ici en reformulant les idées principales sans citer le texte..."></textarea>
+
+                <div class="card-footer">
+                    <button id="show-method-btn" class="secondary-btn">📖 Méthodologie & Corrigé indicatif</button>
+                </div>
+
+                <div id="resume-correction" class="correction-box info hidden">
+                    <div class="correction-header">✅ Idées essentielles attendues & Règles de comptage</div>
+                    <div id="resume-corrigé-contenu"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 : BIBLIOTHÈQUE DES 7 FICHIERS PDF -->
+        <section id="tab-docs" class="tab-content">
+            <div class="card">
+                <h2>📚 Bibliothèque complète de tes 7 PDF</h2>
+                <p class="subtitle">Clique sur un document pour le consulter directement ici sans quitter ta session de révision.</p>
+                <div class="docs-grid" id="docs-list"></div>
+                <div id="pdf-viewer-container" class="pdf-viewer hidden">
+                    <div class="pdf-toolbar">
+                        <strong id="pdf-current-title">Document</strong>
+                        <button id="close-pdf-btn" class="danger-btn">Fermer l'aperçu ✖</button>
+                    </div>
+                    <iframe id="pdf-frame" src="" width="100%" height="600px"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6 : PANIER D'ERREURS -->
+        <section id="tab-erreurs" class="tab-content">
+            <div class="card">
+                <h2>🎯 Ton Panier d'Erreurs</h2>
+                <p class="subtitle">Toutes les questions ratées sont enregistrées ici. Réussis-les dans le Quiz pour les vider !</p>
+                <div id="errors-list" class="errors-list"></div>
+                <button id="clear-errors-btn" class="danger-btn hidden">Vider le panier d'erreurs</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
